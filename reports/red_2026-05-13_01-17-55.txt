@@ -1,0 +1,46 @@
+============================================
+       REPORTE DE DIAGNÓSTICO DE RED        
+                 2026-05-13_01-17-55                     
+============================================
+--- 1. INTERFACES DE RED ---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute enp0s3
+
+--- 2. TABLA DE RUTAS ---
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+
+--- 3. CONFIGURACIÓN DNS ---
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search home
+
+--- 4. CONECTIVIDAD (PING) ---
+[OK] google.com alcanzable (latencia avg: 17.191ms)
+[OK] 8.8.8.8 alcanzable (latencia avg: 17.763ms)
+[OK] github.com alcanzable (latencia avg: 47.878ms)
+
+--- 5. RESOLUCIÓN DNS ---
+[OK] google.com -> 142.251.129.78
+[OK] 8.8.8.8 es una IP, no requiere DNS
+[OK] github.com -> 4.228.31.150
+
+--- 6. SERVICIOS HTTP ---
+[OK] https://google.com -> HTTP 301
+[OK] https://github.com -> HTTP 200
+
+--- 7. PUERTOS LOCALES EN ESCUCHA ---
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*          
+LISTEN 0      4096           [::1]:631          [::]:*          
+
+----------------------------------------
+RESUMEN: 8 OK | 0
+0 WARN | 0
+0 FAIL
+Reporte guardado en: /home/vboxuser/devops-TP04/reports/red_2026-05-13_01-17-55.txt
+----------------------------------------
